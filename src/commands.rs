@@ -59,7 +59,7 @@ pub async fn disconnect_mason(ctx: Context<'_>) -> Result<(), BotError> {
         .guild()
         .expect("Should be in a guild")
         .voice_states
-        .get(&ctx.author().id)
+        .get(&mason_member.user.id)
         .is_some();
     if !is_in_voice {
         ctx.reply("Mason is not in a voice channel.").await?;
