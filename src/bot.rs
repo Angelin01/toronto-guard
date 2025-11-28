@@ -16,7 +16,9 @@ pub type BotError = Box<dyn std::error::Error + Send + Sync>;
 pub type Context<'a> = poise::Context<'a, BotState, BotError>;
 
 pub async fn client(config: &Config) -> Result<Client> {
-    let intents = GatewayIntents::non_privileged() | GatewayIntents::GUILD_MEMBERS;
+    let intents = GatewayIntents::non_privileged()
+        | GatewayIntents::GUILD_MEMBERS
+        | GatewayIntents::GUILD_VOICE_STATES;
 
     let client = serenity::ClientBuilder::new(config.bot.token.expose_secret(), intents)
         .framework(build_framework(&config).await?)
@@ -26,7 +28,7 @@ pub async fn client(config: &Config) -> Result<Client> {
 
 async fn build_framework(config: &Config) -> Result<Framework<BotState, BotError>> {
     let mason_user_id = Arc::new(config.mason.user_id.clone());
-    
+
     Ok(Framework::builder()
         .options(framework_options(config))
         .setup(|ctx, _, framework| {
